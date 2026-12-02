@@ -99,7 +99,7 @@ def parse_repair_hours(details, series: pd.Series) -> float:
     if typo:
         return float(f"{typo.group(1)}.{typo.group(2)}")
 
-    num = re.search(r"(\d+\.?\d*)", norm.replace(",", "."))
+    num = re.search(r"(\d*\.?\d+)", norm.replace(",", "."))
     if num:
         return float(num.group(1))
 

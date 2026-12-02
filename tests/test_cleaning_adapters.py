@@ -16,10 +16,14 @@ FIXTURES = ROOT / "tests/fixtures/synthetic"
 
 
 @pytest.mark.parametrize("name", ["row_clean_common.py", "repairs_row_clean.py", "service_row_clean.py", "requests_row_clean.py"])
-def test_vendored_logic_differs_only_in_import_location(name):
+def test_vendored_logic_has_only_reviewed_import_and_decimal_changes(name):
     original = (ROOT / "legacy/clean" / name).read_bytes()
     packaged = (ROOT / "src/equipment_data_manager/processing/_legacy" / name).read_bytes()
-    assert packaged == original.replace(b"from clean.row_clean_common import", b"from .row_clean_common import")
+    expected = original.replace(b"from clean.row_clean_common import", b"from .row_clean_common import")
+    if name == "row_clean_common.py":
+        # Owner-approved isolated leading-decimal correction; archived uploads stay intact.
+        expected = expected.replace(rb'(\d+\.?\d*)', rb'(\d*\.?\d+)')
+    assert packaged == expected
 
 
 @pytest.mark.parametrize("kind,fixture", [(ReportType.REPAIRS, "repairs"), (ReportType.SERVICE_ORDERS, "service")])
