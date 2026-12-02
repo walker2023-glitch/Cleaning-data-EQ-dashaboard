@@ -191,6 +191,13 @@ Current deployed PBIX/M/DAX/relationship artifacts are unavailable. Existing rep
 findings record earlier model observations, not today's complete graph. Therefore the
 following is an exact proposed procedure, not a promise that all live visuals work.
 
+This small-update procedure is **canonical v1 → classified canonical v2** only. An
+existing V3 consumer has normalized IDs/resolved names, Building/EquipmentType and an
+observed Equipment lookup that canonical v2 does not add. Keep that consumer on V3
+until a separate explicit profile migration is approved; do not point the V3 helper
+or model at canonical v2 and silently lose those fields/key semantics. Determine the
+actual imported contract from headers/manifest first, not the shared CSV filenames.
+
 1. Preserve the original PBIX, source/query steps and v1 output. Fix/verify hours through
    PR #33 independently before comparing financial totals. Do not re-clean data merely
    to classify it; if candidate versions require regeneration, review that separately.
