@@ -1,5 +1,14 @@
 # Maintenance matching, classification and review — future milestone
 
+**Current-status clarification — December 2, 2026:** Milestone 1c already implements
+comparison-only maintenance classification under `source-evidence-conservative-v1`.
+Its four outcomes are Preventive Maintenance, Needed Repair, Unclassified and Needs
+Review. See [the V3 contract](comparison_exports_v3.md) and [the new audit/proposal](maintenance_classification_improvements.md).
+The older text below is an unimplemented matching/review design with a different
+proposed taxonomy; it is not the current V3 policy and must not silently replace it.
+
+## Earlier matching/authority proposal (historical)
+
 This document is a design, not an implemented matching/classification engine.
 No class, heuristic score, automatic approval or employee identity capture is added
 in this export milestone. SourceMaintenanceTag is literal source metadata only.
