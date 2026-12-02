@@ -1,0 +1,319 @@
+{
+  "schema": "maintenance-policy-review-cases-v1",
+  "purpose": "Synthetic owner-review examples; proposed labels are NOT approved truth",
+  "policy_under_test": "source-evidence-conservative-v1",
+  "proposed_policy": "source-evidence-conservative-v2",
+  "implementation_approved": false,
+  "cases": [
+    {
+      "id": "explicit_pm",
+      "tag": "PM",
+      "original": "",
+      "cleaned": "",
+      "current_label": "Preventive Maintenance",
+      "proposed_label": "Preventive Maintenance",
+      "policy_change_requires_approval": false,
+      "reason": "Existing recognized source tag remains provisional evidence."
+    },
+    {
+      "id": "completed_inspection",
+      "tag": "",
+      "original": "Inspection completed",
+      "cleaned": "",
+      "current_label": "Preventive Maintenance",
+      "proposed_label": "Preventive Maintenance",
+      "policy_change_requires_approval": false,
+      "reason": "Preserve explicit completed-inspection suggestion."
+    },
+    {
+      "id": "routine_service",
+      "tag": "",
+      "original": "Routine servicing completed",
+      "cleaned": "",
+      "current_label": "Preventive Maintenance",
+      "proposed_label": "Preventive Maintenance",
+      "policy_change_requires_approval": false,
+      "reason": "Preserve routine keyword behavior."
+    },
+    {
+      "id": "quarterly",
+      "tag": "",
+      "original": "Quarterly tune-up completed",
+      "cleaned": "",
+      "current_label": "Preventive Maintenance",
+      "proposed_label": "Preventive Maintenance",
+      "policy_change_requires_approval": false,
+      "reason": "Preserve approved preventive terms."
+    },
+    {
+      "id": "repair_component",
+      "tag": "",
+      "original": "Replaced broken belt",
+      "cleaned": "",
+      "current_label": "Needed Repair",
+      "proposed_label": "Needed Repair",
+      "policy_change_requires_approval": false,
+      "reason": "Preserve explicit corrective evidence."
+    },
+    {
+      "id": "repair_leak",
+      "tag": "",
+      "original": "Fixed leaking hose",
+      "cleaned": "",
+      "current_label": "Needed Repair",
+      "proposed_label": "Needed Repair",
+      "policy_change_requires_approval": false,
+      "reason": "Preserve explicit corrective evidence."
+    },
+    {
+      "id": "pm_not_completed",
+      "tag": "",
+      "original": "PM not completed",
+      "cleaned": "",
+      "current_label": "Needs Review",
+      "proposed_label": "Needs Review",
+      "policy_change_requires_approval": false,
+      "reason": "Negated preventive statement already requires review."
+    },
+    {
+      "id": "not_performed",
+      "tag": "",
+      "original": "Did not perform preventive maintenance",
+      "cleaned": "",
+      "current_label": "Needs Review",
+      "proposed_label": "Needs Review",
+      "policy_change_requires_approval": false,
+      "reason": "Preserve existing negation handling."
+    },
+    {
+      "id": "cancelled_replacement",
+      "tag": "",
+      "original": "Belt replacement cancelled",
+      "cleaned": "",
+      "current_label": "Needs Review",
+      "proposed_label": "Needs Review",
+      "policy_change_requires_approval": false,
+      "reason": "Preserve cancelled corrective work review."
+    },
+    {
+      "id": "mixed_event",
+      "tag": "",
+      "original": "PM complete, repaired broken cord",
+      "cleaned": "",
+      "current_label": "Needs Review",
+      "proposed_label": "Needs Review",
+      "policy_change_requires_approval": false,
+      "reason": "Do not silently pick a single class for mixed work."
+    },
+    {
+      "id": "tag_conflict",
+      "tag": "Repair",
+      "original": "Annual inspection",
+      "cleaned": "",
+      "current_label": "Needs Review",
+      "proposed_label": "Needs Review",
+      "policy_change_requires_approval": false,
+      "reason": "Lower-priority contradictions remain visible."
+    },
+    {
+      "id": "text_conflict",
+      "tag": "",
+      "original": "Routine servicing",
+      "cleaned": "Repaired motor",
+      "current_label": "Needs Review",
+      "proposed_label": "Needs Review",
+      "policy_change_requires_approval": false,
+      "reason": "Raw/cleaned contradictions remain reviewable."
+    },
+    {
+      "id": "unknown_tag",
+      "tag": "Urgent",
+      "original": "Routine servicing",
+      "cleaned": "",
+      "current_label": "Needs Review",
+      "proposed_label": "Needs Review",
+      "policy_change_requires_approval": false,
+      "reason": "Unrecognized explicit tags never auto-approve a class."
+    },
+    {
+      "id": "empty",
+      "tag": "",
+      "original": "",
+      "cleaned": "",
+      "current_label": "Unclassified",
+      "proposed_label": "Unclassified",
+      "policy_change_requires_approval": false,
+      "reason": "Missing descriptions are not repairs."
+    },
+    {
+      "id": "generic",
+      "tag": "",
+      "original": "Description unavailable",
+      "cleaned": "",
+      "current_label": "Unclassified",
+      "proposed_label": "Unclassified",
+      "policy_change_requires_approval": false,
+      "reason": "Unknown text is not a repair default."
+    },
+    {
+      "id": "generic_action",
+      "tag": "",
+      "original": "Serviced and lubricated equipment",
+      "cleaned": "",
+      "current_label": "Unclassified",
+      "proposed_label": "Unclassified",
+      "policy_change_requires_approval": false,
+      "reason": "Without approved context this could be preventive or corrective."
+    },
+    {
+      "id": "new_component",
+      "tag": "",
+      "original": "New belt installed",
+      "cleaned": "",
+      "current_label": "Unclassified",
+      "proposed_label": "Needs Review",
+      "policy_change_requires_approval": true,
+      "reason": "Propose review for ambiguous component action; do not infer corrective intent."
+    },
+    {
+      "id": "planned_inspection",
+      "tag": "",
+      "original": "Scheduled inspection next month",
+      "cleaned": "",
+      "current_label": "Preventive Maintenance",
+      "proposed_label": "Needs Review",
+      "policy_change_requires_approval": true,
+      "reason": "Proposed completed-work interpretation requires review of planned-only work."
+    },
+    {
+      "id": "unable_pm",
+      "tag": "",
+      "original": "Unable to complete PM",
+      "cleaned": "",
+      "current_label": "Preventive Maintenance",
+      "proposed_label": "Needs Review",
+      "policy_change_requires_approval": true,
+      "reason": "Extend failure-to-perform recognition only after policy approval."
+    },
+    {
+      "id": "deferred_pm",
+      "tag": "",
+      "original": "PM deferred",
+      "cleaned": "",
+      "current_label": "Preventive Maintenance",
+      "proposed_label": "Needs Review",
+      "policy_change_requires_approval": true,
+      "reason": "Deferred is not currently a negation token."
+    },
+    {
+      "id": "conditional_pm",
+      "tag": "",
+      "original": "Perform PM when parts arrive",
+      "cleaned": "",
+      "current_label": "Preventive Maintenance",
+      "proposed_label": "Needs Review",
+      "policy_change_requires_approval": true,
+      "reason": "Propose conditional/planned evidence review."
+    },
+    {
+      "id": "negative_inspected",
+      "tag": "",
+      "original": "Not yet inspected",
+      "cleaned": "",
+      "current_label": "Unclassified",
+      "proposed_label": "Needs Review",
+      "policy_change_requires_approval": true,
+      "reason": "Inspection morphology and noncompletion require explicit policy approval."
+    },
+    {
+      "id": "calendar_month",
+      "tag": "",
+      "original": "Replaced belt in May",
+      "cleaned": "",
+      "current_label": "Needs Review",
+      "proposed_label": "Needed Repair",
+      "policy_change_requires_approval": true,
+      "reason": "Recognize a clear month context without dropping modal may uncertainty."
+    },
+    {
+      "id": "modal_may",
+      "tag": "",
+      "original": "May need replacement",
+      "cleaned": "",
+      "current_label": "Needs Review",
+      "proposed_label": "Needs Review",
+      "policy_change_requires_approval": false,
+      "reason": "Retain genuine modal uncertainty."
+    },
+    {
+      "id": "negated_repairs",
+      "tag": "PM",
+      "original": "Routine service completed; no repairs needed",
+      "cleaned": "Routine service completed",
+      "current_label": "Needs Review",
+      "proposed_label": "Preventive Maintenance",
+      "policy_change_requires_approval": true,
+      "reason": "Proposed clause-scoped negation must distinguish absence of repairs from negated PM."
+    },
+    {
+      "id": "question",
+      "tag": "",
+      "original": "Check if motor replacement is needed?",
+      "cleaned": "",
+      "current_label": "Needs Review",
+      "proposed_label": "Needs Review",
+      "policy_change_requires_approval": false,
+      "reason": "Preserve explicit uncertainty."
+    },
+    {
+      "id": "cleaned_fallback",
+      "tag": "",
+      "original": "",
+      "cleaned": "Routine service completed",
+      "current_label": "Preventive Maintenance",
+      "proposed_label": "Preventive Maintenance",
+      "policy_change_requires_approval": false,
+      "reason": "Preserve secondary cleaned-text evidence and missing original."
+    },
+    {
+      "id": "substring_guard",
+      "tag": "",
+      "original": "Shipment of equipment received",
+      "cleaned": "",
+      "current_label": "Unclassified",
+      "proposed_label": "Unclassified",
+      "policy_change_requires_approval": false,
+      "reason": "Word boundaries must not find PM within unrelated words."
+    },
+    {
+      "id": "split_channel_negation",
+      "tag": "PM",
+      "original": "Not completed",
+      "cleaned": "",
+      "current_label": "Preventive Maintenance",
+      "proposed_label": "Needs Review",
+      "policy_change_requires_approval": true,
+      "reason": "Propose propagation of explicit noncompletion across a recognized tag/text boundary."
+    },
+    {
+      "id": "split_channel_uncertainty",
+      "tag": "PM",
+      "original": "Maybe completed",
+      "cleaned": "",
+      "current_label": "Preventive Maintenance",
+      "proposed_label": "Needs Review",
+      "policy_change_requires_approval": true,
+      "reason": "Propose cross-channel uncertainty handling without pretending current v1 already does this."
+    },
+    {
+      "id": "plural_inspection",
+      "tag": "",
+      "original": "Inspections completed",
+      "cleaned": "",
+      "current_label": "Unclassified",
+      "proposed_label": "Preventive Maintenance",
+      "policy_change_requires_approval": true,
+      "reason": "Approve inspection morphology and completed-work meaning explicitly; current inspection token is singular."
+    }
+  ]
+}
