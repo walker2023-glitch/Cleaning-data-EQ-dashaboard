@@ -93,8 +93,10 @@ before evaluation. Synthetic coverage is not a production accuracy score.
 
 ## 3. Employee workflow proposal — one review path
 
-Propose an existing Results/detail or Process Multiple Months review section, not a
-second primary navigation or another Approve/Publish workflow:
+Recommended placement: a **Maintenance Review** section within the existing
+**Process Multiple Months → Power BI snapshot** page. Reuse Results-style evidence
+presentation and the existing worker queue; do not unhide general Review & Approval,
+add a new primary navigation or introduce another Approve/Publish workflow:
 
 1. Show suggested label, current policy, original/cleaned descriptions, source tag,
    plain-language reason and conflicting/missing evidence. Filter Needs Review,
@@ -111,8 +113,12 @@ second primary navigation or another Approve/Publish workflow:
    evidence patterns. Extend the local review infrastructure with a versioned annotation
    table only after migration/semantics approval. Source replacement tokens remain for
    source corrections, not arbitrary reclassification authority.
-5. Preview effective labels/statuses before generating a NEW output. No overwrite,
-   auto-approval, automatic Power BI refresh or SharePoint publication.
+5. Preview effective labels/statuses before generating a NEW output. After an explicit
+   owner-approved v2 migration, keep ONE regular historical-output action: prepare/retain
+   its v1 materialization internally and derive v2 from those validated bytes. Employees
+   do not manually assemble two CSV workflows or choose competing format buttons.
+   A maintainer may explicitly select an already-completed v1 snapshot for review.
+   No overwrite, auto-approval, automatic refresh or SharePoint publication.
 
 Proposed append-only local event fields: schema, event_id, expected_previous_event_id,
 report_type/month, CandidateRevisionId/CandidateOutputSHA256/CandidateCleanerVersion,
@@ -205,7 +211,9 @@ following is an exact proposed procedure, not a promise that all live visuals wo
    identical, but test every measure/page/filter context. Maintenance visuals need a
    controlled field rebinding or new slicer/count visual. Existing calculated
    `Maintenance Type` and new imported `MaintenanceType` are distinct; do not silently
-   overwrite/delete DAX, calculated columns or measures. Unknown/review values have no
+   overwrite/delete DAX, calculated columns or measures. Inspect actual model field
+   names first; if an imported name collides with a calculated column, stage an explicit
+   backup-query alias rather than silently replacing that column. Unknown/review values have no
    faithful old two-class equivalent; never remap them all to Needed Repair.
 7. Review EmployeeConfirmed versus Suggested status explicitly. If formal business-approved
    classifications are required, stop for approved authority integration. Do not label
@@ -223,11 +231,11 @@ conditional on actual model inspection and acceptance, not inferred from column 
 
 | File/function or proposed new module | Intended change AFTER approval |
 |---|---|
-| comparison_classification.py:maintenance_type/_indicators | Preserve frozen v1 dispatch; add approved policy registry or delegate new v2 implementation without changing V3 |
-| proposed maintenance_rules.py | v2 scoped evidence/reasons with explicit policy-version dispatch |
-| review.py:ReviewService and proposed maintenance_decisions.py | Approved annotation table/event migration, exact-binding append and concurrent/stale checks; approve/publish remain disabled |
-| ui/review_presenter.py, ui/review_page.py or existing Results detail in ui/app.py | Approved single integrated queue/explanation/correction route; preserve current hidden/disabled approval boundaries |
-| proposed maintenance_export.py; historical_dataset.py version dispatcher | Derive new v2 output from materialized v1 plus read-consistent decisions, no finance/cleaner changes; keep v1 validator exact |
+| comparison_classification.py:maintenance_type/_indicators | Leave current V3 implementation/policy frozen; new module delegates here only for explicit legacy v1 behavior |
+| proposed maintenance_rules.py:suggest_maintenance | v2 scoped evidence/reasons with explicit policy-version dispatch; no replacement of the existing v1 default |
+| review.py shared local-store/path helpers; proposed maintenance_decisions.py:append_decision/effective_decisions | Approved annotation-table migration, exact-binding append and concurrent/stale checks; capture/request/status behavior and approve/publish gates remain unchanged |
+| proposed ui/maintenance_review.py:MaintenanceReviewSection (preview/select_record/save_correction/invalidate), ui/historical_dataset.py:HistoricalDatasetPage, ui/app.py:_poll/_busy_controls | Embed one review section in Power BI snapshot; existing Results/review presenter patterns reused, general approval page stays hidden/disabled |
+| proposed maintenance_export.py:preview_classified_output/generate_classified_output/validate_classified_output | Derive v2 from materialized v1 plus read-consistent decisions; existing historical_dataset generation/validation stays exact and supplies the internal base |
 | ui/historical_dataset.py and ui/monthly_update.py | Approved preview/status/confirmed new-output integration; no overwrite or silent schema switch |
 | proposed powerquery/fnReadHistoricalSnapshotV2.pq | Exact v2 headers/types/enums/counts; no alteration of existing helpers |
 | tools/acceptance/analyze_v3.py / reference.py | Keep V3 frozen; new independent v2 audit module/profile, not relaxed V3 expectations |
@@ -261,8 +269,9 @@ Indicative engineering/testing (some overlap): policy/rubric + approved v2 rules
 2–3 days; integrated review ledger/UI 4–6; versioned export/typed helper 3–4; integrated
 Windows/regression/docs 2–3. Total **11–16 engineering working days**, plus **1–3 owner/
 model/employee acceptance days** and access to a private current model/labeled examples.
-No production release date; identity-provider work, model redesign and data remediation
-are excluded. A read-only evidence UI could be separately approved as a smaller first
+No production release date; identity-provider work, model redesign, data remediation
+and the 3b activation implementation itself are excluded. An update of its proposed
+v1-only stable reader needs its own approved integration scope/budget. A read-only evidence UI could be separately approved as a smaller first
 slice (1–2 days) before persistence/schema changes.
 
 Approve or revise: intended versus completed-work meaning and exact v2 examples;

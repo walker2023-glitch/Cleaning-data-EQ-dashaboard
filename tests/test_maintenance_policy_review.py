@@ -69,3 +69,19 @@ def test_proposed_schema_preserves_every_current_header_and_marks_itself_unimple
         assert names[len(columns(kind)):]==(['MaintenanceType','MaintenanceDecisionStatus','MaintenancePolicyVersion']
             if kind in ('repairs','service_orders') else [])
     assert proposed['production_ready'] is False and proposed['financial_schema_version']=='2'
+
+
+def test_neither_report_name_nor_report_type_turns_missing_evidence_into_repair():
+    tables=dict(repairs=[],service_orders=[],tma_work_orders=[],repair_financial_summary=[])
+    for kind in ('repairs','service_orders'):
+        for ordinal,description in enumerate(('', 'Generic equipment note'),1):
+            row=dict(EquipmentId='E00045',EquipmentName='Synthetic Vacuum',ReportMonth='2026-01',
+                ReportType=kind,SourceFileName='Synthetic Repair Report.csv',
+                RecordId=f'{kind}-{ordinal}',SourceRecordNumber=str(ordinal),Description=description)
+            if kind=='service_orders':row.update(RawDescription=description,SourceMaintenanceTag='')
+            tables[kind].append(row)
+    before=deepcopy(tables)
+    result,*_=classify_records(tables,NAMES)
+    assert tables==before
+    assert all(row['MaintenanceType']=='Unclassified' for kind in ('repairs','service_orders') for row in result[kind])
+    assert len(result['repairs'])==len(result['service_orders'])==2
