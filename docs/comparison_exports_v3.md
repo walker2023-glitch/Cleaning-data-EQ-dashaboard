@@ -283,3 +283,11 @@ next milestone without separate owner approval.
 - Source, isolated-wheel and native Linux PyInstaller desktop/restart results are
   recorded in docs/testing.md. Linux checks do not establish native Windows,
   actual M/DAX evaluation, departmental data or owner acceptance.
+
+## Maintenance review proposal — December 2, 2026
+
+[The current-feature audit and improvement proposal](maintenance_classification_improvements.md)
+includes synthetic gaps, the integrated employee review design and a separately
+versioned historical-export migration. It does not change this V3 policy, schema or
+approval boundary. Proposed policy labels are pending owner approval; current behavior
+is protected by additional regression examples. Repair-hours PR #33 remains separate.

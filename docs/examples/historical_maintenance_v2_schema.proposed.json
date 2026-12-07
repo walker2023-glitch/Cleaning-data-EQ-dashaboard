@@ -1,0 +1,715 @@
+{
+  "status": "PROPOSED_NOT_IMPLEMENTED_REQUIRES_OWNER_APPROVAL",
+  "based_on_main": "dd39ec7e89d1c56bcc16ec73d95739f1540b8021",
+  "source_contract": "historical-powerbi-v1",
+  "proposed_contract": "historical-powerbi-v2",
+  "financial_schema_version": "2",
+  "classification_policy": "source-evidence-conservative-v2",
+  "approval_status": "NotApproved",
+  "production_ready": false,
+  "datasets": {
+    "repairs": {
+      "file": "Repairs_History.csv",
+      "columns": [
+        {
+          "name": "LegacyRowNumber",
+          "type": "integer",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "CompletedDate",
+          "type": "date",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "EquipmentName",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "EquipmentId",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ServiceVendor",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "RepairCount",
+          "type": "integer",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "RepairPersonHours",
+          "type": "decimal",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ReportedTotalCost",
+          "type": "decimal",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ReportedTotalCostStatus",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "EstimatedLaborCost",
+          "type": "decimal",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "LegacyPartsCost",
+          "type": "decimal",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "LegacyLaborCost",
+          "type": "decimal",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "LegacyEstimatedTotalCost",
+          "type": "decimal",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "RawTextbox38",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "RawTextbox16",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "Description",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "Details",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "AccountName",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "RawEquipmentId",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "FinancialSummarySHA256",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "RecordId",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ReportMonth",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SourceSystem",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ReportType",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SourceFileName",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SourceFileSHA256",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SourceRecordNumber",
+          "type": "integer",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "CandidateRecordNumber",
+          "type": "integer",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "LegacyCandidateSHA256",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "CleanerVersion",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ExportVersion",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SchemaVersion",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ValidationStatus",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ReportingMonth",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "CandidateRevisionId",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "CandidateOutputSHA256",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "CandidateCleanerVersion",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "MaintenanceType",
+          "type": "text",
+          "nullable": false,
+          "enum": [
+            "Preventive Maintenance",
+            "Needed Repair",
+            "Unclassified",
+            "Needs Review"
+          ]
+        },
+        {
+          "name": "MaintenanceDecisionStatus",
+          "type": "text",
+          "nullable": false,
+          "enum": [
+            "Suggested",
+            "EmployeeConfirmed",
+            "NeedsReview",
+            "Stale"
+          ]
+        },
+        {
+          "name": "MaintenancePolicyVersion",
+          "type": "text",
+          "nullable": false
+        }
+      ]
+    },
+    "service_orders": {
+      "file": "ServiceOrders_History.csv",
+      "columns": [
+        {
+          "name": "EquipmentId",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "EquipmentName",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ScheduledDate",
+          "type": "date",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "CompletedDate",
+          "type": "date",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "Location",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "Description",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "Status",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "RawStatus",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "EstimatedPrice",
+          "type": "decimal",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "RawDescription",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SourceMaintenanceTag",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "AccountName",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SourceVendorName",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "RawCost",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "RawEquipmentId",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "RecordId",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ReportMonth",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SourceSystem",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ReportType",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SourceFileName",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SourceFileSHA256",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SourceRecordNumber",
+          "type": "integer",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "CandidateRecordNumber",
+          "type": "integer",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "LegacyCandidateSHA256",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "CleanerVersion",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ExportVersion",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SchemaVersion",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ValidationStatus",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ReportingMonth",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "CandidateRevisionId",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "CandidateOutputSHA256",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "CandidateCleanerVersion",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "MaintenanceType",
+          "type": "text",
+          "nullable": false,
+          "enum": [
+            "Preventive Maintenance",
+            "Needed Repair",
+            "Unclassified",
+            "Needs Review"
+          ]
+        },
+        {
+          "name": "MaintenanceDecisionStatus",
+          "type": "text",
+          "nullable": false,
+          "enum": [
+            "Suggested",
+            "EmployeeConfirmed",
+            "NeedsReview",
+            "Stale"
+          ]
+        },
+        {
+          "name": "MaintenancePolicyVersion",
+          "type": "text",
+          "nullable": false
+        }
+      ]
+    },
+    "tma_work_orders": {
+      "file": "TMAWorkOrders_History.csv",
+      "columns": [
+        {
+          "name": "WorkOrderId",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "RequestDate",
+          "type": "date",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "Requestor",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "Request",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "AssignedTo",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "RecordId",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ReportMonth",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SourceSystem",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ReportType",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SourceFileName",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SourceFileSHA256",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SourceRecordNumber",
+          "type": "integer",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "CandidateRecordNumber",
+          "type": "integer",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "LegacyCandidateSHA256",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "CleanerVersion",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ExportVersion",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SchemaVersion",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ValidationStatus",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ReportingMonth",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "CandidateRevisionId",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "CandidateOutputSHA256",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "CandidateCleanerVersion",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        }
+      ]
+    },
+    "repair_financial_summary": {
+      "file": "RepairFinancialSummaries.csv",
+      "columns": [
+        {
+          "name": "ReportMonth",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ReportedLaborCost",
+          "type": "decimal",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ReportedPartsCost",
+          "type": "decimal",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ReportedTotalCost",
+          "type": "decimal",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ReportedRepairCount",
+          "type": "integer",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SourceRecordCount",
+          "type": "integer",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "RetainedRepairCount",
+          "type": "integer",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "KnownRepairTotalCost",
+          "type": "decimal",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "UnavailableRepairCostCount",
+          "type": "integer",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "RepairTotalDifference",
+          "type": "decimal",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SummaryComponentsDifference",
+          "type": "decimal",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ReconciliationStatus",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SourceSystem",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ReportType",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SourceFileName",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SourceFileSHA256",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "LegacyCandidateSHA256",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "CleanerVersion",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ExportVersion",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "SchemaVersion",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ValidationStatus",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "EstimatedLaborCostSum",
+          "type": "decimal",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "EstimatedLaborCostMissingCount",
+          "type": "integer",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "LegacyPartsCostSum",
+          "type": "decimal",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "LegacyPartsCostMissingCount",
+          "type": "integer",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "LegacyLaborCostSum",
+          "type": "decimal",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "LegacyLaborCostMissingCount",
+          "type": "integer",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "LegacyEstimatedTotalCostSum",
+          "type": "decimal",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "LegacyEstimatedTotalCostMissingCount",
+          "type": "integer",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "ReportingMonth",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "CandidateRevisionId",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "CandidateOutputSHA256",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        },
+        {
+          "name": "CandidateCleanerVersion",
+          "type": "text",
+          "validation": "Unchanged historical-powerbi-v1 type/null/semantic checks; copied verbatim"
+        }
+      ]
+    }
+  },
+  "additional_evidence_files": [
+    "audit/maintenance_decisions.csv",
+    "audit/source_canonical/<original six files>"
+  ]
+}
