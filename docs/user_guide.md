@@ -2,17 +2,17 @@
 
 ## Daily navigation and what happens next
 
-Primary navigation: **Process Reports**, **Results**, **Process Multiple Months**,
-**Settings**, **Help**. Earlier revisions are under **Settings → Processing History**.
+Primary navigation: **Process Multiple Months**, **Results**, **Settings**, **Help**.
+**Advanced Tools → Process Individual Report** opens the existing individual-report screen. Earlier revisions are under **Settings → Processing History**.
 
 1. In Settings, confirm the raw and local candidate folders and save your settings.
-2. For one month, use **Process Reports**. For several months, open **Process Multiple Months** and enter the start and end months.
+2. Open **Process Multiple Months** and enter the start and end months, including a single month if needed.
 3. Select **Check Files**. Choose an existing completed baseline for an update, or an independent initial build, and a trusted local output parent. Read the readiness summary and warnings. Checking saves no candidates.
-4. If candidates need processing or correction, open **Review candidates requiring attention**. Review and explicitly confirm new candidate creation; corrections use the individual report workflow. Return to the monthly screen and check again.
+4. If candidates need processing or correction, open **Review candidates requiring attention**. Review and explicitly confirm new candidate creation; corrections open the individual report workflow with the selected report context. Use **Return to Process Multiple Months** after reviewing results, then check again.
 5. When ready, select **Create Exports** and confirm the displayed plan and compatibility information. Historical replacements or removals require separate confirmation. The new snapshot remains local and unapproved.
 6. Select **Open Output Folder** to open a verified completed snapshot. For the next update, explicitly choose its `snapshot` folder as the baseline. A repeat with no changes writes nothing.
 
-The earlier detailed controls and development comparison tools remain available through **Advanced review and tools**. No action activates, publishes or refreshes Power BI.
+For an individual report, use **Advanced Tools → Process Individual Report**. Confirm the report and month, preview, and explicitly process or review a correction. The earlier detailed controls and development comparison tools remain available through **Advanced review and tools**. No action activates, publishes or refreshes Power BI.
 
 Warnings, unavailable costs and financial totals remain visible. A successful save
 is not proof of business accuracy. F1, Explain this step and the offline Help guide
