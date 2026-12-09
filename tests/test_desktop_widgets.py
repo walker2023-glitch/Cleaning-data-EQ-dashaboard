@@ -33,6 +33,7 @@ def app(tmp_path):
 
 
 def prepare(app):
+    app.advanced_report_button.invoke()
     app.sample_button.invoke()
     app.month_confirmed.set(True)
     app.preview_button.invoke()
@@ -465,7 +466,8 @@ def test_settings_first_run_browse_confirm_creation_and_save(tmp_path,monkeypatc
     window=EquipmentDataManager(tmp_path / 'default-candidates',settings_path=path)
     try:
         wait_settings(window)
-        assert window.page=='Settings' and 'Welcome' in window.settings_page.welcome.cget('text')
+        assert window.page=='Historical Data' and 'Welcome' in window.settings_page.welcome.cget('text')
+        window.show_page('Settings')
         assert window.guided.get() and window.explanation_level.get()=='Detailed'
         window.settings_page.recommended_button.invoke()
         assert window.settings_page.path_vars['candidate_folder'].get()==str(window.initial_output_root)
@@ -476,7 +478,7 @@ def test_settings_first_run_browse_confirm_creation_and_save(tmp_path,monkeypatc
         window.settings_page.save_button.invoke()
         wait_settings(window)
         assert len(confirmations)==1 and 'Create selected' in confirmations[0][0]
-        assert window.page=='Process Reports' and 'Settings saved' in window.status.get()
+        assert window.page=='Historical Data' and 'Settings saved' in window.status.get()
         assert all(path.is_dir() for path in choices.values())
         assert list(choices['approved_folder'].iterdir())==[]
         saved=SettingsStore(path).load()
@@ -503,7 +505,7 @@ def test_settings_and_guided_preferences_restore_after_restart(tmp_path,monkeypa
     second=EquipmentDataManager(tmp_path / 'defaults',settings_path=path)
     try:
         wait_settings(second)
-        assert second.page=='Process Reports'
+        assert second.page=='Historical Data'
         assert not second.guided.get() and second.explanation_level.get()=='Brief'
         assert second.workflow.output_format=='legacy'
         assert second.workspace.raw_folder==choices['raw_folder']
@@ -530,11 +532,12 @@ def test_corrupted_configuration_recovery_keeps_original_until_explicit_save(tmp
     app=EquipmentDataManager(tmp_path / 'defaults',settings_path=path)
     try:
         wait_settings(app)
-        assert app.page=='Settings' and 'existing file was kept' in app.settings_page.message.cget('text')
+        assert app.page=='Historical Data' and 'existing file was kept' in app.settings_page.message.cget('text')
+        app.show_page('Settings')
         assert path.read_text()=='INVALID SYNTHETIC CONFIG'
         fill_settings(app,tmp_path,monkeypatch)
         app.settings_page.save_button.invoke();wait_settings(app)
-        assert app.page=='Process Reports' and path.read_text().startswith('version = 2')
+        assert app.page=='Historical Data' and path.read_text().startswith('version = 2')
         assert app.settings_store.load().preferences.reporting_period==app.period()
     finally:
         wait_settings(app);app._close()
@@ -548,7 +551,7 @@ def test_saved_unavailable_folder_returns_to_setup_without_creating_it(tmp_path)
     app=EquipmentDataManager(tmp_path / 'defaults',settings_path=path)
     try:
         wait_settings(app)
-        assert app.page=='Settings' and app.workspace is None
+        assert app.page=='Historical Data' and app.workspace is None
         assert 'Check your saved' in app.settings_page.welcome.cget('text')
         assert not any(Path(value).exists() for value in settings.folders.values())
         assert 'No folder is created automatically' in app.settings_page.message.cget('text')
@@ -624,6 +627,7 @@ def test_guided_mode_and_detail_changes_do_not_invalidate_preview_or_change_outp
 
 
 def test_disabled_control_hover_focus_and_f1_help_work_without_changing_selection(app):
+    app.advanced_report_button.invoke();app.update()
     assert app.process_button.cget('state')=='disabled'
     app.guidance.schedule(app.process_button,'process')
     pump(app,lambda:app.guidance.popup is not None)
@@ -638,6 +642,7 @@ def test_disabled_control_hover_focus_and_f1_help_work_without_changing_selectio
 
 
 def test_guided_off_hides_automatic_tips_but_keeps_keyboard_and_topic_help(app):
+    app.advanced_report_button.invoke();app.update()
     app.guided_switch.toggle();wait_settings(app)
     app.guidance.schedule(app.preview_button,'preview')
     assert app.guidance.pending is None and app.guidance.popup is None
@@ -650,6 +655,7 @@ def test_guided_off_hides_automatic_tips_but_keeps_keyboard_and_topic_help(app):
 
 
 def test_tooltip_brief_detailed_and_screen_edges(app):
+    app.advanced_report_button.invoke();app.update()
     app.explanation_level.set('Brief')
     brief=app.guidance.text('preview')
     app.explanation_level.set('Detailed')
@@ -700,6 +706,7 @@ def test_slow_settings_check_keeps_window_responsive(app,tmp_path,monkeypatch):
 
 
 def test_keyboard_activation_handles_help_toggle_and_respects_disabled_processing(app):
+    app.advanced_report_button.invoke();app.update()
     app.guided_switch.focus_force();app.update()
     app.guided_switch.event_generate('<KeyPress-space>');app.update();wait_settings(app)
     assert not app.guided.get()
@@ -722,6 +729,7 @@ def test_guided_toggle_does_not_replace_unreadable_configuration(tmp_path):
 
 
 def test_tooltip_stays_visible_when_anchor_is_outside_screen(app,monkeypatch):
+    app.advanced_report_button.invoke();app.update()
     # Windows CI exposed an anchor whose initial window extended past a short
     # display. The popup must clamp independently of the anchor's placement.
     monkeypatch.setattr(app.output_button,'winfo_rooty',lambda:app.winfo_screenheight()+40)
@@ -1400,6 +1408,16 @@ def test_historical_correction_route_uses_original_identity_and_never_bulk_confi
     assert app.page=='Process Reports' and app.period()=='2026-01'
     assert app.sources[0].expected_sha256 and app.sources[0].expected_version
     assert not app.month_confirmed.get() and app.process_button.cget('state')=='disabled'
+    app.month_confirmed.set(True);app.start_preview();pump(app,lambda:not app.worker.busy)
+    assert app.previews[0].result.status==Status.NEEDS_REVIEW and not app.can_process()
+    app.review_correction();app.update()
+    app.dialog.confirmation_check.toggle();app.dialog.confirm_button.invoke()
+    assert app.can_process()
+    app.start_process();pump(app,lambda:not app.worker.busy)
+    assert app.page=='Results' and app.results[0].result.status==Status.SUCCESS
+    app.results_back_button.invoke()
+    assert app.page=='Historical Data' and page.simple.result is None
+    assert page.simple.create_button.cget('state')=='disabled'
 
 
 def test_historical_processing_keeps_saved_settings_month_and_opens_normalized_root(app,tmp_path,monkeypatch):
@@ -1580,7 +1598,14 @@ def test_comparison_worker_remains_responsive_and_cancel_preserves_source(app,tm
 
 def test_employee_navigation_history_refresh_and_hidden_review_foundation(app,tmp_path):
     from test_comparison_export import tree
-    assert list(app.navigation)==['Process Reports','Results','Historical Data','Settings','Help']
+    assert app.page=='Historical Data' and app.historical_page.simple.winfo_ismapped()
+    assert list(app.navigation)==['Historical Data','Results','Settings','Help']
+    assert 'Process Reports' not in app.navigation
+    app.advanced_report_button.invoke();app.update()
+    assert app.page=='Process Reports' and app.heading.cget('text')=='Process Individual Report'
+    app.return_monthly_button.invoke();app.update()
+    assert app.page=='Historical Data' and app.historical_page.simple.result is None
+    assert app.historical_page.simple.create_button.cget('state')=='disabled'
     assert app.navigation['Historical Data'].cget('text')=='Process Multiple Months'
     for button in app.navigation.values():
         button.invoke();app.update()
@@ -1803,6 +1828,12 @@ def test_simple_monthly_generates_and_opens_completed_snapshot(app,tmp_path,monk
     simple=page.simple
     monkeypatch.setattr('equipment_data_manager.ui.simple_monthly.messagebox.askyesnocancel',lambda *a,**k:False)
     monkeypatch.setattr('equipment_data_manager.ui.simple_monthly.filedialog.askdirectory',lambda **k:str(tmp_path))
+    simple.check_button.invoke();pump(app,lambda:not app.worker.busy,timeout=30)
+    assert simple.result.ready and simple.create_button.cget('state')=='normal'
+    app.advanced_report_button.invoke()
+    assert simple.result is None
+    app.show_page('Settings');app.show_page('Historical Data')
+    assert simple.create_button.cget('state')=='disabled'
     simple.check_button.invoke();pump(app,lambda:not app.worker.busy,timeout=30)
     assert simple.result.ready and simple.create_button.cget('state')=='normal'
     monkeypatch.setattr('equipment_data_manager.ui.simple_monthly.messagebox.askyesno',lambda *a,**k:False)

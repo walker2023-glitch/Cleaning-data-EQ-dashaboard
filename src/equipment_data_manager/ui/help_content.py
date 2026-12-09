@@ -214,7 +214,7 @@ entry('historical_inventory', 'Process Multiple Months',
     'Check a range of reports and create a local unapproved historical snapshot.',
     'Set the raw root, candidate folder and layout in Settings. Enter Start Month and End Month as YYYY-MM, then select Check Files. Choose a completed baseline for an update or explicitly choose an independent initial build, then select a trusted local output parent.',
     'Checking discovers and previews files and inspects candidate and baseline evidence without saving or approving candidates. Missing files, errors, corrections and financial warnings are shown in the summary.',
-    'Use Review candidates requiring attention for explicit candidate processing and individual corrections, then return and check again. When ready, Create Exports requires confirmation of the displayed plan and compatibility gaps, plus separate consent for historical replacements or removals. Open Output Folder verifies and opens a completed snapshot.',
+    'Use Review candidates requiring attention for explicit candidate processing and individual corrections; the correction route opens Advanced Tools → Process Individual Report with its source identity. Return to Process Multiple Months and check again. When ready, Create Exports requires confirmation of the displayed plan and compatibility gaps, plus separate consent for historical replacements or removals. Open Output Folder verifies and opens a completed snapshot.',
     'Snapshots remain local and unapproved. Cloud synchronization is unverified; no automatic approval, upload, publication or Power BI refresh occurs.')
 
 
@@ -237,14 +237,14 @@ entry('historical_dataset','Monthly Historical Update',
     'Process eligible reports first. In Power BI snapshot choose a completed baseline, or explicitly use Initial build (no baseline). Choose new local output location, then Review monthly update. Read the complete plan below, including months, revisions, counts, warnings and destination. Confirm the plan and any historical replacements/removals, then Generate confirmed monthly update.',
     'Reuses validated candidates without recleaning. Writes four canonical CSVs only in a new local unapproved version. Previous outputs, candidate revisions, identifiers, repeated records and missing values remain. No activation, publication or refresh.',
     'Choose the completed output explicitly as the baseline for the next update. Identical selections give No Update Needed. Development tools retain independent canonical generation and temporary backup-PBIX comparisons for maintainers.',
-    'Missing, changed or invalid sources/candidates/baselines block ordinary updates. Complete corrections through the existing single-report approval AND processing workflow. If evidence changes after review, preview again. Restart requires fresh explicit baseline and destination selection.')
+    'Missing, changed or invalid sources/candidates/baselines block ordinary updates. Complete corrections through Advanced Tools → Process Individual Report using the existing approval AND processing workflow. If evidence changes after review, preview again. Restart requires fresh explicit baseline and destination selection.')
 
 
-entry('navigation_process', 'Process one month',
-    'Select reports for one month, preview them, then explicitly process and save.',
-    'First confirm Raw Data and local output folders in Settings. Discover month finds the three report types; individual file selection is also available. Confirm the reporting month before Preview Processing.',
-    'Discovery/preview are read-only. Process Reports & Save Candidate writes local cleaned report revisions and preserves originals/history.',
-    'Review Results and warnings. For several months use Process Multiple Months. Resolve errors and preview again before retrying.')
+entry('navigation_process', 'Process Individual Report',
+    'Use Advanced Tools to preview and explicitly process one report or a correction.',
+    'Choose Advanced Tools → Process Individual Report. Confirm the report type, source and reporting month before Preview Processing; a correction route from the monthly review carries its selected source evidence.',
+    'Discovery and preview are read-only. Process Reports & Save Candidate writes local unapproved revisions and preserves originals and history; corrections require their existing explicit confirmation.',
+    'Use Return to Process Multiple Months after reviewing results. Check Files again before creating exports; previous readiness is cleared.')
 entry('results', 'Understand processing results',
     'Shows what was saved, unchanged, needs review, failed or was stopped.',
     'Select a month/report row for counts, missing data, totals and readable warnings. Run finished means processing ended, not that every report succeeded.',

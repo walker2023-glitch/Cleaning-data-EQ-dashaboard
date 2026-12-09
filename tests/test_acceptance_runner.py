@@ -14,6 +14,8 @@ def test_static_capability_check_does_not_guess_milestone_2(tmp_path):
     assert not runner.ui_supported(tmp_path)
     f.write_text('PRIMARY_PAGES=("Process Reports","Results","Historical Data","Settings","Help")\nPAGE_LABELS={"Historical Data":"Process Multiple Months"}\n')
     assert runner.ui_supported(tmp_path)
+    f.write_text('PRIMARY_PAGES=("Historical Data","Results","Settings","Help")\nPAGE_LABELS={"Historical Data":"Process Multiple Months"}\n')
+    assert runner.ui_supported(tmp_path)
 
 
 def test_fresh_data_only_run_does_not_claim_desktop_or_business_acceptance(tmp_path):

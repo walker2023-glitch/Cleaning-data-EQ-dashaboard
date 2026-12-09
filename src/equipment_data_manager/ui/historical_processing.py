@@ -63,7 +63,7 @@ class HistoricalProcessingPage(ctk.CTkScrollableFrame):
         self.confirmed=ctk.BooleanVar(value=False)
         self.confirm=ctk.CTkCheckBox(buttons,text='I reviewed this plan. Create local unapproved candidates only.',variable=self.confirmed,command=lambda:self.busy(False))
         self.confirm.grid(row=3,column=0,columnspan=3,padx=4,pady=4,sticky='w')
-        self.correction_button=ctk.CTkButton(buttons,text='Open single-report correction workflow',command=self.open_correction,width=280)
+        self.correction_button=ctk.CTkButton(buttons,text='Review selected correction…',command=self.open_correction,width=280)
         self.correction_button.grid(row=1,column=0,columnspan=2,padx=4,pady=4,sticky='w')
         self.open_button=ctk.CTkButton(buttons,text='Open candidate folder',command=self.open_folder,width=190)
         self.open_button.grid(row=1,column=2,padx=4,pady=4)
@@ -234,7 +234,7 @@ class HistoricalProcessingPage(ctk.CTkScrollableFrame):
         if self.run:corrections|={(i.month,i.report_type) for i in self.run.items if i.status=='correction'}
         key=next((key for key in selected if key in corrections or self.rows[f'{key[0]}:{key[1]}'].candidate_status=='needs_review'),None)
         if key is None:
-            self._text('Select one correction-required report row. Its source will be checked and previewed again in Process Reports.');return
+            self._text('Select one correction-required report row. Its source will be checked and previewed again in Advanced Tools → Process Individual Report.');return
         month,kind=key
         source=next(r.sources[0] for m in self.history.inventory.months if m.period==month for r in m.reports if r.report_type==kind and len(r.sources)==1)
         from equipment_data_manager.ui.app import MONTHS
@@ -244,4 +244,4 @@ class HistoricalProcessingPage(ctk.CTkScrollableFrame):
         self.app.set_files([str(Path(self.history.inventory.root)/source.item_id)])
         self.app.sources=(SourceFile(str(Path(self.history.inventory.root)/source.item_id),source.name,source.version,source.sha256),)
         self.app.show_page('Process Reports')
-        self.app.status.set('Correction route selected. Confirm this month, preview again, then use the existing report-specific replacement confirmation.')
+        self.app.status.set('Correction selected in Process Individual Report. Confirm the month, preview and explicitly approve processing; then return to Process Multiple Months and Check Files again.')

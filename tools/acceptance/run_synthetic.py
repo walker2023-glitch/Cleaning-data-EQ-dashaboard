@@ -36,7 +36,8 @@ def ui_supported(checkout):
                 if isinstance(target,ast.Name) and target.id in ('PRIMARY_PAGES','PAGE_LABELS'):
                     constants[target.id]=ast.literal_eval(node.value)
     pages=constants.get('PRIMARY_PAGES',())
-    return (tuple(pages)==('Process Reports','Results','Historical Data','Settings','Help')
+    return (tuple(pages) in (('Process Reports','Results','Historical Data','Settings','Help'),
+                             ('Historical Data','Results','Settings','Help'))
         and constants.get('PAGE_LABELS',{}).get('Historical Data')=='Process Multiple Months')
 
 

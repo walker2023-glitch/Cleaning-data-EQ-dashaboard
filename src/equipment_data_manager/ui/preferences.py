@@ -207,7 +207,7 @@ class SettingsMixin:
                     self.settings_page.message.configure(text=message)
                     self.status.set(message)
                     if kind=='load':
-                        self.show_page('Settings')
+                        self.show_page('Historical Data')
                         self.settings_page.welcome.configure(text='Welcome: set up your folders')
                 elif kind=='m365-check':
                     message='Test configuration validated offline. No Microsoft connection or sign-in was attempted. Desktop Graph remains unavailable; synchronization is unverified.'
@@ -225,10 +225,11 @@ class SettingsMixin:
                         self.settings_page.show_check(check)
                     if settings is not None and check.valid:
                         self.apply_workspace(check.workspace, settings.preferences.output_format)
-                        self.show_page('Process Reports')
-                        self.status.set('Saved settings restored. Reporting month: '+self.month.get()+' '+self.year.get()+'. Confirm the source month before processing.')
+                        self.show_page('Historical Data')
+                        self.status.set('Saved settings restored. Choose the month range and Check Files.')
                     else:
-                        self.show_page('Settings')
+                        self.show_page('Historical Data')
+                        self.status.set('Open Settings to choose or correct your folder locations before checking files.')
                         self.settings_page.welcome.configure(text='Welcome: set up your folders' if settings is None or not all(settings.folders.values()) else 'Check your saved folder locations')
                         self.settings_page.message.configure(text='Before monthly discovery, Browse to your original reports, local candidate folder and reserved approved folder. Check Locations and Save Settings.' if settings is None else 'Saved choices were retained, but a folder is missing, inaccessible or not safely configured. Resolve the indicators, then save. No folder is created automatically at startup.')
                 elif kind in ('check','save','create-check','create-save'):
@@ -257,8 +258,8 @@ class SettingsMixin:
                     self.apply_workspace(Workspace(**{k:Path(v) for k,v in event.payload.folders.items()}),event.payload.preferences.output_format)
                     self.settings_page.welcome.configure(text='Settings')
                     self.settings_page.message.configure(text='Settings saved on this computer. No reports or history were moved.')
-                    self.show_page('Process Reports')
-                    self.status.set('Settings saved. Select the reporting month, then Discover month.')
+                    self.show_page('Historical Data')
+                    self.status.set('Settings saved. Select the month range, then Check Files.')
                 elif kind=='reset':
                     self.preferences_writable=True
                     self.saved_settings=event.payload

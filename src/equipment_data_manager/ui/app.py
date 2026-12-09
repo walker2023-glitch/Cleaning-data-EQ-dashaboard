@@ -30,8 +30,8 @@ from equipment_data_manager.ui.workflow import DesktopWorkflow, SUPPORTED_REPORT
 NAVY = "#172B4D"
 TEAL = "#087F8C"
 # Internal route names remain compatible with existing automation.
-PAGE_LABELS = {'Historical Data': 'Process Multiple Months', 'History': 'Processing History'}
-PRIMARY_PAGES = ('Process Reports', 'Results', 'Historical Data', 'Settings', 'Help')
+PAGE_LABELS = {'Historical Data': 'Process Multiple Months', 'History': 'Processing History', 'Process Reports': 'Process Individual Report'}
+PRIMARY_PAGES = ('Historical Data', 'Results', 'Settings', 'Help')
 OPERATION_MESSAGES = {
     'preview': 'Previewing source reports. No cleaned reports are saved.',
     'process': 'Processing source reports and saving local candidates. Originals stay unchanged.',
@@ -124,13 +124,13 @@ class EquipmentDataManager(SettingsMixin, ctk.CTk):
         self.job = None
         self.close_pending = False
         self.dialog = None
-        self.page = "Process Reports"
+        self.page = "Historical Data"
         self.output_format = ctk.StringVar(value="Power BI CSV candidate" if self.workflow.output_format == "powerbi" else "Legacy candidate")
         self.report = ctk.StringVar(value=ReportType.REPAIRS.value)
         self.month = ctk.StringVar(value=MONTHS[date.today().month - 1])
         self.year = ctk.StringVar(value=str(date.today().year))
         self.month_confirmed = ctk.BooleanVar(value=False)
-        self.status = ctk.StringVar(value="Select a report type and local report files, or try a synthetic sample.")
+        self.status = ctk.StringVar(value="Choose a month range and Check Files. Configure folders in Settings if needed.")
         self._build()
         self.report.trace_add("write", self._report_changed)
         self.month.trace_add("write", self._selection_changed)
@@ -143,7 +143,6 @@ class EquipmentDataManager(SettingsMixin, ctk.CTk):
         self.protocol("WM_DELETE_WINDOW", self.request_close)
         self.poll_id = self.after(75, self._poll)
         if autoload:
-            self.show_page('Settings')
             self.settings_page.welcome.configure(text='Welcome: set up your folders')
             self.load_startup_settings()
 
@@ -164,6 +163,10 @@ class EquipmentDataManager(SettingsMixin, ctk.CTk):
             button = ctk.CTkButton(rail, text=PAGE_LABELS.get(name, name), anchor="w", height=44, fg_color="transparent", hover_color="#294160", command=lambda value=name: self.show_page(value))
             button.grid(row=row, column=0, padx=14, pady=4, sticky="ew")
             self.navigation[name] = button
+        ctk.CTkLabel(rail, text='Advanced Tools', text_color='#BDE5E8', anchor='w').grid(row=6, column=0, padx=20, pady=(12, 2), sticky='ew')
+        self.advanced_report_button = ctk.CTkButton(rail, text='Process Individual Report', anchor='w', height=40,
+            fg_color='transparent', hover_color='#294160', command=lambda: self.show_page('Process Reports'))
+        self.advanced_report_button.grid(row=7, column=0, padx=14, pady=4, sticky='ew')
         self.guided_switch = ctk.CTkSwitch(rail, text='Guided Mode', variable=self.guided,
             command=self.help_preferences_changed, text_color='white', progress_color=TEAL)
         self.guided_switch.grid(row=10,column=0,sticky='w',padx=20,pady=(8,6))
@@ -230,8 +233,8 @@ class EquipmentDataManager(SettingsMixin, ctk.CTk):
         self._detail_text("Select a row to see its counts, warnings and next steps. Your original files stay unchanged.")
         self.review_button = ctk.CTkButton(self.table_frame, text="Review correction...", command=self.review_correction, fg_color=TEAL, state="disabled")
         self.review_button.grid(row=3, column=0, sticky="w", padx=16, pady=(0, 12))
-        self.results_back_button = ctk.CTkButton(self.table_frame, text='Process more reports',
-            command=lambda: self.show_page('Process Reports'), fg_color=NAVY)
+        self.results_back_button = ctk.CTkButton(self.table_frame, text='Return to Process Multiple Months',
+            command=self.return_to_monthly, fg_color=NAVY)
 
         self.technical_visible = False
         self.technical_button = ctk.CTkButton(self.table_frame, text='Technical details (show)',
@@ -298,7 +301,7 @@ class EquipmentDataManager(SettingsMixin, ctk.CTk):
         self.output_button.grid(row=1, column=2, padx=(12, 0))
         self.folder_label = ctk.CTkLabel(footer, text=f"Local output: {self.workflow.output_root}", text_color=MUTED, anchor="w", wraplength=850, font=ctk.CTkFont(size=11))
         self.folder_label.grid(row=2, column=0, columnspan=3, sticky="ew")
-        self.show_page("Process Reports")
+        self.show_page("Historical Data")
 
     def _build_controls(self):
         self.controls = ctk.CTkFrame(self.processing_page, fg_color="white", corner_radius=10)
@@ -356,6 +359,9 @@ class EquipmentDataManager(SettingsMixin, ctk.CTk):
         self.checklist = ctk.CTkLabel(self.controls, text="Monthly checklist: load a folder configuration to discover all three reports.",
             text_color=MUTED, wraplength=850, anchor="w", justify="left")
         self.checklist.grid(row=5, column=0, columnspan=3, sticky="ew", padx=16, pady=(0, 12))
+        self.return_monthly_button = ctk.CTkButton(self.controls, text='Return to Process Multiple Months',
+            command=self.return_to_monthly, fg_color=NAVY)
+        self.return_monthly_button.grid(row=6, column=0, columnspan=3, sticky='w', padx=16, pady=(0, 12))
 
     def _report_changed(self, *_):
         if self.monthly_selection is not None:
@@ -580,7 +586,7 @@ class EquipmentDataManager(SettingsMixin, ctk.CTk):
         state = "disabled" if busy else "normal"
         for widget in (self.select_button, self.sample_button, self.folder_button, self.preview_button,
                        self.workspace_button, self.scan_button, self.packet_button, self.settings_shortcut, self.results_back_button,
-                       self.year_entry, self.month_check, *self.report_buttons, *self.navigation.values()):
+                       self.year_entry, self.month_check, self.advanced_report_button, self.return_monthly_button, *self.report_buttons, *self.navigation.values()):
             widget.configure(state=state)
         self.month_selector.configure(state="disabled" if busy else "readonly")
         self.format_selector.configure(state="disabled" if busy else "readonly")
@@ -731,6 +737,13 @@ class EquipmentDataManager(SettingsMixin, ctk.CTk):
         else:
             self.status.set('Stopping after the current file. Completed files remain saved.')
 
+    def return_to_monthly(self):
+        if self.worker.busy or self.settings_worker.busy:
+            return
+        self.historical_page.show_simple()
+        self.show_page('Historical Data')
+        self.status.set('Check Files again before creating exports; candidate evidence may have changed.')
+
     def show_page(self, name):
         if hasattr(self, "guidance"):
             self.guidance.hide()
@@ -738,13 +751,22 @@ class EquipmentDataManager(SettingsMixin, ctk.CTk):
             self.last_report_page=name
         if name == 'Process Multiple Months':
             name = 'Historical Data'
+        if name == 'Process Reports' and self.page != 'Process Reports':
+            self.historical_page.simple.invalidate()
+        if name == 'Historical Data' and self.page in ('Process Reports', 'Results'):
+            self.historical_page.show_simple()
         self.page = name
+        if name == 'Historical Data':
+            self.output_button.grid_remove()
+        else:
+            self.output_button.grid()
         if name in ('Settings','Help'):
             self.app_footer.grid_remove()
         else:
             self.app_footer.grid()
         for label, button in self.navigation.items():
             button.configure(fg_color=TEAL if label == ("Settings" if name == "History" else name) else "transparent")
+        self.advanced_report_button.configure(fg_color=TEAL if name == "Process Reports" else "transparent")
         self.heading.configure(text="Processing results" if name == "Results" else PAGE_LABELS.get(name, name))
         for frame in (self.processing_page, self.history_page, self.help_page, self.settings_page, self.business_review_page, self.historical_page):
             frame.grid_remove()
@@ -820,7 +842,7 @@ class EquipmentDataManager(SettingsMixin, ctk.CTk):
             self.table.selection_set("0")
             self._show_detail()
         else:
-            self._detail_text("No processing results yet. Start with Process Reports.")
+            self._detail_text("No individual-report results yet. Use Advanced Tools → Process Individual Report.")
 
     def _detail_text(self, text):
         self.detail.configure(state="normal")
@@ -1018,7 +1040,9 @@ class EquipmentDataManager(SettingsMixin, ctk.CTk):
         self.guidance.register(self.settings_page.history_button, 'history')
         self.guidance.register(self.history_back_button, 'save_settings')
         self.guidance.register(self.technical_button, 'technical_details')
-        self.guidance.register(self.results_back_button, 'navigation_process')
+        self.guidance.register(self.results_back_button, 'historical_inventory')
+        self.guidance.register(self.return_monthly_button, 'historical_inventory')
+        self.guidance.register(self.advanced_report_button, 'navigation_process')
         for name,widget in self.navigation.items():
             self.guidance.register(widget, 'business_review' if name=='Review & Approval' else 'history' if name=='History' else 'save_settings' if name=='Settings' else 'navigation_process' if name=='Process Reports' else 'results' if name=='Results' else 'status')
         for widget in self.business_review_page.stage_labels:
