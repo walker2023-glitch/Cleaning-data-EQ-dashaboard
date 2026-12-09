@@ -561,7 +561,7 @@ class EquipmentDataManager(SettingsMixin, ctk.CTk):
         if self.settings_blocking():
             self.status.set('Finish checking or saving settings before processing reports.')
             return
-        if kind in ('preview','process','packet','history','business_review','historical_preview','historical_plan','historical_process','dataset_preview','dataset_create'):
+        if kind in ('preview','process','packet','history','business_review','historical_preview','historical_plan','historical_process','dataset_preview','dataset_create','simple_check','simple_create'):
             problem=candidate_location_error(self.workflow.base_output_root)
             if problem:
                 self.status.set(problem)
@@ -622,6 +622,8 @@ class EquipmentDataManager(SettingsMixin, ctk.CTk):
                         self.previews = ()
                         self.process_button.configure(state="disabled")
                         self.status.set(event.payload + (" Check local folder availability; synchronization is unverified." if self.job in ("discover", "packet") else ""))
+                        if self.job in ('simple_check', 'simple_create'):
+                            self.historical_page.simple.failed()
                         if self.job == "business_review":
                             self.business_review_page.failed()
                         if self.job in ('monthly_update_preview','monthly_update_create'):
@@ -632,6 +634,12 @@ class EquipmentDataManager(SettingsMixin, ctk.CTk):
                             self.historical_page.dataset.comparison_failed()
                         if self.job in ("historical_plan", "historical_process"):
                             self.historical_page.processing.failed()
+                    elif self.job == 'simple_check':
+                        self.historical_page.simple.checked(event.payload)
+                    elif self.job == 'simple_create':
+                        self.historical_page.simple.completed(event.payload)
+                    elif self.job == 'simple_open':
+                        self.historical_page.simple.opened(event.payload)
                     elif self.job == 'monthly_update_preview':
                         self.historical_page.dataset.monthly.previewed(event.payload)
                         self.status.set('Monthly update reviewed. Inspect the recommendation and exact plan before confirming a new local version.')
@@ -710,7 +718,11 @@ class EquipmentDataManager(SettingsMixin, ctk.CTk):
     def stop_work(self):
         self.worker.stop()
         self.stop_button.configure(state="disabled")
-        if self.job in ('historical_preview','historical_plan'):
+        if self.job == 'simple_check':
+            self.status.set('Stopping the read-only check after the current report. No candidates or snapshots are written.')
+        elif self.job in ('simple_create','simple_open'):
+            self.status.set('Stopping local snapshot work safely; no incomplete snapshot will be finalized.')
+        elif self.job in ('historical_preview','historical_plan'):
             self.status.set('Stopping after the current report. Read-only evidence remains visible; no candidates written.')
         elif self.job in ('dataset_preview','dataset_create','monthly_update_preview','monthly_update_create'):
             self.status.set('Stopping local snapshot work safely; no incomplete dataset will be finalized.')
@@ -1016,7 +1028,9 @@ class EquipmentDataManager(SettingsMixin, ctk.CTk):
         for widget in (self.settings_page.layout_picker, self.navigation['Historical Data'],
                        self.historical_page.discover_button, self.historical_page.export_button,
                        self.historical_page.preview_button, self.historical_page.preview_export_button,
-                       *self.historical_page.fields):
+                       *self.historical_page.fields, *self.historical_page.simple.fields,
+                       self.historical_page.simple.check_button, self.historical_page.simple.create_button,
+                       self.historical_page.simple.open_button, self.historical_page.simple.review_button):
             self.guidance.register(widget,'historical_inventory')
         for widget in (self.historical_page.dataset.preview_button,self.historical_page.dataset.create_button,
                        self.historical_page.dataset.compatibility,self.historical_page.dataset.local_check,self.historical_page.dataset.open_button):

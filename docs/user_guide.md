@@ -5,32 +5,14 @@
 Primary navigation: **Process Reports**, **Results**, **Process Multiple Months**,
 **Settings**, **Help**. Earlier revisions are under **Settings → Processing History**.
 
-1. In Settings, confirm Raw Data and local output folders; Check Locations and Save.
-2. For one month use Process Reports → Discover month (or select individual files).
-   For several months use Process Multiple Months → Discover Historical Reports.
-3. Confirm the reporting month or range. Preview and read counts, missing data,
-   totals and warnings. Discovery/preview do not save cleaned reports.
-4. Review corrections individually. Approval for processing saves nothing. Run
-   **Process Reports & Save Candidate**, or review and confirm a multi-month plan
-   before **Process Selected Reports & Save Candidates**.
-5. Results opens without the input form; use **Process more reports** to return.
-   Read every result: **Saved successfully**, **Already processed / unchanged**,
-   **Needs review**, **Failed**, **Stopped / not processed**. Run finished only
-   means the run ended. Resolve failed/review rows, then preview again. Already
-   saved revisions survive failures and stops. Open Technical details for your
-   maintainer's hashes, paths, versions and diagnostic source-date trace.
-6. In Process Multiple Months → Power BI snapshot, choose **Choose completed baseline**
-   for a monthly update, or **Initial build (no baseline)** for a separate first build.
-   **Choose new local output location**, then **Review monthly update**. Read the full
-   plan below: recommendation, included/excluded months, replacements, counts and warnings.
-   Confirm the plan and any historical replacements/removals, then **Generate confirmed
-   monthly update**. A final dialog is required. Every saved version stays local and
-   unapproved; choose its completed `snapshot` folder explicitly for the next baseline.
-   **No Update Needed** writes nothing; **Review Required** explains missing/changed or
-   invalid evidence. Complete corrections through approval AND processing before retrying.
-   See [monthly update acceptance and recovery](monthly_update.md).
-   Development tools separately retain maintainer snapshot generation and temporary V3
-   comparisons for a backup PBIX. No action activates, publishes or refreshes Power BI.
+1. In Settings, confirm the raw and local candidate folders and save your settings.
+2. For one month, use **Process Reports**. For several months, open **Process Multiple Months** and enter the start and end months.
+3. Select **Check Files**. Choose an existing completed baseline for an update, or an independent initial build, and a trusted local output parent. Read the readiness summary and warnings. Checking saves no candidates.
+4. If candidates need processing or correction, open **Review candidates requiring attention**. Review and explicitly confirm new candidate creation; corrections use the individual report workflow. Return to the monthly screen and check again.
+5. When ready, select **Create Exports** and confirm the displayed plan and compatibility information. Historical replacements or removals require separate confirmation. The new snapshot remains local and unapproved.
+6. Select **Open Output Folder** to open a verified completed snapshot. For the next update, explicitly choose its `snapshot` folder as the baseline. A repeat with no changes writes nothing.
+
+The earlier detailed controls and development comparison tools remain available through **Advanced review and tools**. No action activates, publishes or refreshes Power BI.
 
 Warnings, unavailable costs and financial totals remain visible. A successful save
 is not proof of business accuracy. F1, Explain this step and the offline Help guide
@@ -456,3 +438,21 @@ versions or orphan directories into Power BI. Optional processing-summary CSV/JS
 is a private nonproduction diagnostic outside raw/candidate/approved/synced folders.
 No original is modified and no review request, approval, upload, snapshot or Power BI
 refresh is automatic. Test this first using a separate local candidate workspace.
+
+## Simplified monthly processing
+
+On **Process Multiple Months**, enter the inclusive start and end months and select
+**Check Files**. Choose a completed `snapshot` baseline for an update, or explicitly
+choose an independent initial build, then choose a trusted local output parent. The
+check is read-only and lists missing reports, validation warnings, candidate state,
+financial evidence and the proposed update. It does not approve or commit candidates.
+
+If candidates require processing or correction, use **Review candidates requiring
+attention**. The existing candidate plan requires explicit confirmation for new
+candidates; corrections use the individual report workflow. Return to the monthly
+screen and check again. Once every selected candidate is committed and the update
+plan is eligible, **Create Exports** asks for plan and compatibility confirmation;
+changes to earlier history require separate confirmation. A new immutable local,
+unapproved snapshot is produced. **Open Output Folder** opens the newly completed
+snapshot or an explicitly checked previous baseline. It does not publish or refresh
+Power BI. Use **Advanced review and tools** for the existing detailed controls.

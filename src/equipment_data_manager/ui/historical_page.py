@@ -78,8 +78,26 @@ class HistoricalPage(ctk.CTkFrame):
         self.dataset=HistoricalDatasetPage(snapshot_tab,self)
         self.dataset.grid(row=0,column=0,sticky='nsew')
         self.invalidate()
+        from equipment_data_manager.ui.simple_monthly import SimpleMonthlyPage
+        self.simple = SimpleMonthlyPage(self, self)
+        self.return_link = ctk.CTkButton(form, text='Return to monthly screen', command=self.show_simple, width=200)
+        self.return_link.grid(row=3, column=2, padx=8, pady=6)
+        self._legacy_widgets = (self.caption, form, self.summary, self.tabs)
+        for widget in self._legacy_widgets: widget.grid_remove()
+        self.simple.grid(row=0, column=0, rowspan=4, sticky="nsew")
+
+    def show_review(self):
+        self.simple.grid_remove()
+        for widget in self._legacy_widgets: widget.grid()
+        self.tabs.set("Batch processing")
+
+    def show_simple(self):
+        for widget in self._legacy_widgets: widget.grid_remove()
+        self.simple.grid()
+        self.simple.invalidate()
 
     def invalidate(self):
+        if hasattr(self, "simple"): self.simple.invalidate()
         if hasattr(self,'dataset'):self.dataset.invalidate()
         self.inventory = None
         self.batch = None
@@ -175,6 +193,7 @@ class HistoricalPage(ctk.CTkFrame):
             self.app._start('historical_export', lambda progress, stop: export_inventory(inventory, Path(target)))
 
     def busy(self, value):
+        if hasattr(self, "simple"): self.simple.busy(value)
         self.processing.busy(value)
         self.dataset.busy(value)
         for field in self.fields:
