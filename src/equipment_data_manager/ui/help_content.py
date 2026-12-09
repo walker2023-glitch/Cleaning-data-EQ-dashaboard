@@ -211,11 +211,11 @@ entry('m365_test_config', 'Check Microsoft 365 test configuration', 'Validates a
 
 
 entry('historical_inventory', 'Process Multiple Months',
-    'Discover then preview up to 120 historical months without writing candidates or granting approval.',
-    'Choose the raw root and explicit layout in Settings. Standard layout reads YYYY-MM/report-type folders; SharePoint layout reads year/YYYY-MM (month label) with three directly stored reports. Select start and end as YYYY-MM, then discover. Found means one stable readable file, not a supported source schema or verified financial total.',
-    'Original files are read through the local/synced provider. Discovery writes no candidate history or database. A private JSON inventory can be exported outside the raw/synced folders.',
-    'Inspect Problems & files. Resolve missing/ambiguous/unavailable inputs. Click Preview Selected Months to run existing cleaners in memory. Select a month and open Problems & files for counts, date checks, missing values and financial warnings. Stop preserves completed previews and marks remaining reports Not previewed. Export Preview Report saves a local nonproduction diagnostic outside workspace folders. Changed sources require rediscovery. To create local candidates, open Batch processing and review/confirm a plan. The Power BI snapshot tab combines selected normalized candidates after a separate integrity preview and explicit local-test confirmation.',
-    'Cloud synchronization is unverified. No Graph sign-in, automatic correction, approval or publishing occurs. Exported inventory is evidence only; it is never imported as processing authority.')
+    'Check a range of reports and create a local unapproved historical snapshot.',
+    'Set the raw root, candidate folder and layout in Settings. Enter Start Month and End Month as YYYY-MM, then select Check Files. Choose a completed baseline for an update or explicitly choose an independent initial build, then select a trusted local output parent.',
+    'Checking discovers and previews files and inspects candidate and baseline evidence without saving or approving candidates. Missing files, errors, corrections and financial warnings are shown in the summary.',
+    'Use Review candidates requiring attention for explicit candidate processing and individual corrections, then return and check again. When ready, Create Exports requires confirmation of the displayed plan and compatibility gaps, plus separate consent for historical replacements or removals. Open Output Folder verifies and opens a completed snapshot.',
+    'Snapshots remain local and unapproved. Cloud synchronization is unverified; no automatic approval, upload, publication or Power BI refresh occurs.')
 
 
 entry('historical_processing', 'Process selected months',

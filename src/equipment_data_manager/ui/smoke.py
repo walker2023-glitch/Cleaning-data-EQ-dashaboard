@@ -42,7 +42,7 @@ def run_smoke(directory: Path | None) -> int:
         (directory / "desktop-smoke.json").write_text(json.dumps({
             "status": state["status"], "phase": state["phase"], "failure_kind": state.get("failure_kind"),
             "checks": ["window", "preview_without_writes", "M1_processing", "duplicate_skip",
-                       "explicit_correction_review", "previous_revision_retained", "history", "TMA_XLSX_preview_process", "powerbi_all_report_types", "publication_blocked", "monthly_discovery", "mixed_preview_process", "candidate_review_packet", "approved_folder_untouched", "visual_settings", "saved_preferences", "guided_brief_detailed", "F1_help", "bundled_employee_guide", "restart_restores_settings", "monthly_review_evidence", "local_unsent_request", "final_approval_publish_disabled", "reporting_month_restored", "review_sections", "identity_unavailable", "historical_standard_inventory", "historical_sharepoint_inventory", "historical_export", "folder_layout_restored", "legacy_xls_preview_process", "missing_assignment_counts", "legacy_xls_source_hash", "timestamped_tma_june", "timestamped_tma_counts", "timestamped_tma_source_hash", "historical_batch_preview", "historical_batch_no_writes", "historical_batch_export", "historical_ignored_extra_notice", "historical_processing_plan", "historical_processing_confirmation", "historical_candidate_commit", "historical_processing_retry_skip", "historical_dataset_selected_revisions", "historical_dataset_integrity", "historical_dataset_repeatability", "historical_dataset_no_candidate_mutation", "comparison_development_action", "comparison_projection_integrity", "comparison_retained_canonical_lineage", "monthly_update_recommendation", "monthly_update_explicit_confirmation", "monthly_update_version_and_retry"],
+                       "explicit_correction_review", "previous_revision_retained", "history", "TMA_XLSX_preview_process", "powerbi_all_report_types", "publication_blocked", "monthly_discovery", "mixed_preview_process", "candidate_review_packet", "approved_folder_untouched", "visual_settings", "saved_preferences", "guided_brief_detailed", "F1_help", "bundled_employee_guide", "restart_restores_settings", "monthly_review_evidence", "local_unsent_request", "final_approval_publish_disabled", "reporting_month_restored", "review_sections", "identity_unavailable", "historical_standard_inventory", "historical_sharepoint_inventory", "historical_export", "folder_layout_restored", "legacy_xls_preview_process", "missing_assignment_counts", "legacy_xls_source_hash", "timestamped_tma_june", "timestamped_tma_counts", "timestamped_tma_source_hash", "historical_batch_preview", "historical_batch_no_writes", "historical_batch_export", "historical_ignored_extra_notice", "historical_processing_plan", "historical_processing_confirmation", "historical_candidate_commit", "historical_processing_retry_skip", "historical_dataset_selected_revisions", "historical_dataset_integrity", "historical_dataset_repeatability", "historical_dataset_no_candidate_mutation", "comparison_development_action", "comparison_projection_integrity", "comparison_retained_canonical_lineage", "monthly_update_recommendation", "monthly_update_explicit_confirmation", "monthly_update_version_and_retry", "simplified_monthly_primary_actions"],
         }, indent=2), encoding="utf-8")
         app._close()
 
@@ -417,6 +417,7 @@ def run_smoke(directory: Path | None) -> int:
             elif phase == 39:
                 assert 'NonproductionDiagnosticPreview' in (workspace / 'batch-preview.csv').read_text(encoding='utf-8-sig')
                 assert app.business_review_page.approve_button.cget('state') == app.business_review_page.publish_button.cget('state') == 'disabled'
+                app.historical_page.show_review()
                 app.historical_page.tabs.set('Batch processing')
                 processing=app.historical_page.processing
                 processing.select_all();processing.plan_button.invoke()
@@ -565,6 +566,11 @@ def run_smoke(directory: Path | None) -> int:
                 monthly=app.historical_page.dataset.monthly
                 assert monthly.plan.recommendation=='No Update Needed'
                 assert not monthly.destination.exists() and monthly.generate_button.cget('state')=='disabled'
+                page=app.historical_page
+                page.show_simple()
+                assert [page.simple.check_button.cget('text'), page.simple.create_button.cget('text'),
+                        page.simple.open_button.cget('text')] == ['Check Files', 'Create Exports', 'Open Output Folder']
+                assert page.simple.create_button.cget('state') == 'disabled'
                 app.month.set('January');app.show_page('Process Reports')
                 finish(True);return
             state["phase"] += 1

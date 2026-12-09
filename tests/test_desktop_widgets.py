@@ -1300,6 +1300,7 @@ def test_historical_batch_ignored_lock_is_separate_employee_notice(app,tmp_path)
 
 def prepare_historical_processing(app,tmp_path):
     page=configure_historical_batch(app,tmp_path)
+    page.show_review()
     page.preview_button.invoke();pump(app,lambda:not app.worker.busy)
     page.tabs.set('Batch processing');app.update()
     assert page.processing.winfo_ismapped()
@@ -1422,8 +1423,8 @@ def prepare_historical_dataset(app,tmp_path):
     from equipment_data_manager.historical_processing import execute_plan
     execute_plan(app.workspace,app.folder_layout,processing.plan,processing.plan.fingerprint)
     page.end.set('2026-02')  # Setup intentionally leaves March missing.
-    page.tabs.set('Power BI snapshot');app.update()
-    assert page.dataset.winfo_ismapped()
+    page.tabs.set('Power BI snapshot')
+    pump(app, lambda: page.dataset.winfo_ismapped())
     return page,page.dataset
 
 
@@ -1761,3 +1762,60 @@ def test_monthly_update_gui_range_and_settings_invalidate_confirmation(app,tmp_p
     assert monthly.plan.recommendation=='Review Required' and not monthly.plan.permitted
     assert monthly.generate_button.cget('state')=='disabled'
     page.invalidate();assert monthly.plan is None and not monthly.confirmed.get()
+
+
+def test_simple_monthly_check_review_and_output_folder(app,tmp_path,monkeypatch):
+    page=configure_historical_batch(app,tmp_path)
+    page.end.set('2026-01')
+    simple=page.simple
+    assert simple.create_button.cget('state')=='disabled'
+    notices=[]
+    monkeypatch.setattr('equipment_data_manager.ui.simple_monthly.messagebox.showinfo',lambda *a,**k:notices.append(a))
+    simple.open_button.invoke()
+    assert notices and 'No completed snapshot' in notices[0][0]
+    monkeypatch.setattr('equipment_data_manager.ui.simple_monthly.messagebox.askyesnocancel',lambda *a,**k:False)
+    monkeypatch.setattr('equipment_data_manager.ui.simple_monthly.filedialog.askdirectory',lambda **k:str(tmp_path))
+    simple.check_button.invoke()
+    assert app.worker.busy and simple.create_button.cget('state')=='disabled'
+    assert all(field.cget('state')=='disabled' for field in simple.fields)
+    app.update()
+    pump(app,lambda:not app.worker.busy,timeout=30)
+    assert simple.result and not simple.result.ready
+    assert 'Candidate requires processing' in simple.details.get('1.0','end')
+    assert simple.review_button.winfo_ismapped()
+    assert not app.workspace.candidate_folder.exists()
+    simple.review_button.invoke();app.update()
+    assert page.processing.winfo_ismapped()
+    page.show_simple()
+    assert simple.result is None and simple.create_button.cget('state')=='disabled'
+
+
+def test_simple_monthly_generates_and_opens_completed_snapshot(app,tmp_path,monkeypatch):
+    from test_historical_dataset import selected
+    from equipment_data_manager.settings import UserSettings, Preferences
+    workspace=selected(tmp_path)
+    app.saved_settings=UserSettings(dict(raw_folder=str(workspace.raw_folder),candidate_folder=str(workspace.candidate_folder),approved_folder=str(workspace.approved_folder)),
+        Preferences(candidate_local_confirmed=True,folder_layout='sharepoint_year_month'))
+    app.apply_workspace(workspace)
+    app.show_page('Historical Data')
+    page=app.historical_page
+    page.start.set('2026-01');page.end.set('2026-01')
+    simple=page.simple
+    monkeypatch.setattr('equipment_data_manager.ui.simple_monthly.messagebox.askyesnocancel',lambda *a,**k:False)
+    monkeypatch.setattr('equipment_data_manager.ui.simple_monthly.filedialog.askdirectory',lambda **k:str(tmp_path))
+    simple.check_button.invoke();pump(app,lambda:not app.worker.busy,timeout=30)
+    assert simple.result.ready and simple.create_button.cget('state')=='normal'
+    monkeypatch.setattr('equipment_data_manager.ui.simple_monthly.messagebox.askyesno',lambda *a,**k:False)
+    simple.create_button.invoke()
+    assert not app.worker.busy and simple.output is None
+    monkeypatch.setattr('equipment_data_manager.ui.simple_monthly.messagebox.askyesno',lambda *a,**k:True)
+    simple.create_button.invoke();pump(app,lambda:not app.worker.busy,timeout=30)
+    assert simple.output and (simple.output/'snapshot_manifest.json').is_file()
+    opened=[]
+    monkeypatch.setattr('equipment_data_manager.ui.app.open_directory',lambda path:opened.append(path))
+    simple.open_button.invoke();pump(app,lambda:not app.worker.busy,timeout=30)
+    assert opened == [simple.output] and 'Newly generated' in app.status.get()
+    previous=simple.output
+    simple.output=None;simple.previous=previous
+    simple.open_button.invoke();pump(app,lambda:not app.worker.busy,timeout=30)
+    assert opened == [previous,previous] and 'Previously existing' in app.status.get()

@@ -1,9 +1,12 @@
 name: Synthetic V3 and employee UI acceptance
 on:
   push:
-    branches: [feature/automated-acceptance-testing, feature/hybrid-monthly-update, feature/strict-manifest-metadata, feature/repair-hours-decimal-parsing]
+    branches: [feature/automated-acceptance-testing, feature/hybrid-monthly-update, feature/strict-manifest-metadata, feature/repair-hours-decimal-parsing, feature/simplified-monthly-processing]
   pull_request:
     paths:
+      - 'src/equipment_data_manager/ui/simple_monthly.py'
+      - 'src/equipment_data_manager/ui/historical_page.py'
+      - 'tests/test_simple_monthly.py'
       - 'tools/acceptance/**'
       - 'tests/test_acceptance*'
       - 'docs/automated_acceptance*'
